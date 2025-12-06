@@ -3,13 +3,13 @@ kind: ServiceMonitor
 metadata:
   name: servicemonitor
   labels:
-    release: kps        # matches Prometheus release label
+    release: kps        
 spec:
   selector:
     matchLabels:
-      app: backend             # must match your backend Service label
+      app: backend             
   endpoints:
-  - port: http                  # must match the Service port name
+  - port: http                  
     path: /metrics
     interval: 5s
   namespaceSelector:
