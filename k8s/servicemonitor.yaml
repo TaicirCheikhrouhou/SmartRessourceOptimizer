@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: servicemonitor
+  labels:
+    release: kps        # matches Prometheus release label
+spec:
+  selector:
+    matchLabels:
+      app: backend             # must match your backend Service label
+  endpoints:
+  - port: http                  # must match the Service port name
+    path: /metrics
+    interval: 5s
+  namespaceSelector:
+    any: true
